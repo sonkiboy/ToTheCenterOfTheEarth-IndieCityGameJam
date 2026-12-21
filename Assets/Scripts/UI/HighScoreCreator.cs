@@ -72,6 +72,8 @@ public class HighScoreCreator : MonoBehaviour
     private void OnDisable()
     {
         GameManager.Instance.InputManager.MenuInput.performed -= RestartGame;
+        GameManager.Instance.InputManager.UIHeldMoveInput.performed -= OnNavigateHeld;
+
 
     }
     void InputNavigate(InputAction.CallbackContext context)
@@ -167,7 +169,7 @@ public class HighScoreCreator : MonoBehaviour
             // if left or right, change which letter is selected
             if (direction.x > threshHold || direction.x < -threshHold)
             {
-                if (direction.x > 0)
+                if (direction.x < 0)
                 {
                     if (selectedIcon + 1 >= LetterRenderers.Length)
                     {
@@ -180,7 +182,7 @@ public class HighScoreCreator : MonoBehaviour
 
 
                 }
-                else if (direction.x < 0)
+                else if (direction.x > 0)
                 {
                     if (selectedIcon - 1 <= -1)
                     {
@@ -309,6 +311,8 @@ public class HighScoreCreator : MonoBehaviour
         gameObject.transform.localPosition = Vector2.up * 400;
 
         GameManager.Instance.InputManager.UIMoveInput.performed -= InputNavigate;
+        GameManager.Instance.InputManager.UIHeldMoveInput.performed -= OnNavigateHeld;
+
         GameManager.Instance.InputManager.MenuInput.performed -= EnterName;
         GameManager.Instance.InputManager.MenuInput.performed += RestartGame;
 

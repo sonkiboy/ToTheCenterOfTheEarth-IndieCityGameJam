@@ -1141,6 +1141,15 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "DeleteLeaderboard",
+                    "type": "Button",
+                    "id": "58d36410-9028-4108-8b49-24fe036286c5",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -1163,6 +1172,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "ChangePallete",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "3b639425-a7e6-4dac-88e5-6117e830fe72",
+                    "path": "<Keyboard>/9",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "DeleteLeaderboard",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

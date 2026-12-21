@@ -20,7 +20,7 @@ public class GameManager : MonoBehaviour
     public Camera LowResCamera;
     public Camera MainCamera;
 
-    public ArcadeLightManager ArcadeLEDs;
+    //public ArcadeLightManager ArcadeLEDs;
 
 
 
@@ -115,13 +115,15 @@ public class GameManager : MonoBehaviour
                     StatTracker.SetTreasureScore(treasure);
                     
 
-                    if (treasure >= nextGemHeal)
+                    if (treasure >= nextGemHeal && treasure > 0)
                     {
                         if (CurrentHealth < 3) CurrentHealth++;
                         previousGemHeal = nextGemHeal;
                         nextGemHeal = Mathf.RoundToInt(Mathf.Pow((float)GemHealRate, 1 + (float)gemHealCount * GemHealIncreaseRate));
                         gemHealCount++;
                         //StatTracker.SetGemHealScore(nextGemHeal);
+
+                        PopUpManager.DisplayGemHeal(Player.transform.position);
                     }
                     StatTracker.SetGemHealBar((float)(treasure - previousGemHeal) / (float)(nextGemHeal - previousGemHeal));
                 }
@@ -340,7 +342,7 @@ public class GameManager : MonoBehaviour
 
         Player.CurrentState = PlayerController.PlayerState.Dead;
 
-        ArcadeLEDs.SetCabinetLights(ArcadeLightManager.LightModes.off, 0);
+        ////ArcadeLEDs.SetCabinetLights(ArcadeLightManager.LightModes.off, 0);
 
 
     }
@@ -362,7 +364,8 @@ public class GameManager : MonoBehaviour
                 HealthTracker = GameObject.FindAnyObjectByType<HealthTracker>();
                 BlockGenerator = GameObject.FindAnyObjectByType<BlockGenerator>();
 
-                ScoreAnchor = StatTracker.gameObject.transform.Find("ScoreAnchor");
+                //ScoreAnchor = StatTracker.gameObject.transform.Find("ScoreAnchor");
+                ScoreAnchor = Platform.transform.Find("CameraFocus");
                 Overlay = GameObject.FindAnyObjectByType<OverlayUI>();
 
                 BossManager = GameObject.Find("Cavern").GetComponent<BossManager>();

@@ -125,6 +125,13 @@ public class PauseMenuUI : MonoBehaviour
         GameManager.Instance.InputManager.MenuInput.performed += TogglePauseMenu;
         options = GameManager.Instance.GameOptions;
 
+        if (GameManager.Instance.InputManager.isArcade)
+        {
+            LBDataConfirmPage.transform.parent = MainPauseMenu.transform;
+            LBDataConfirmPage.SetActive(false);
+            GameManager.Instance.InputManager.DebugResetLeaderBoard.performed += DebugDeleteLeaderboard;
+        }
+
     }
 
     // Update is called once per frame
@@ -831,6 +838,19 @@ public class PauseMenuUI : MonoBehaviour
 
     #region Save Option Functions
 
+
+    public void DebugDeleteLeaderboard(InputAction.CallbackContext context)
+    {
+        if (PauseMenuObj.activeSelf == true)
+        {
+
+
+            if (LBDataConfirmPage.activeSelf == false)
+            {
+                OnDeleteLeaderBoardClick();
+            }
+        }
+    }
     public void OnDeleteLeaderBoardClick()
     {
         LBDataConfirmPage.SetActive(true);
@@ -842,19 +862,25 @@ public class PauseMenuUI : MonoBehaviour
     public void OnConfirmLBDelete()
     {
         LBDataConfirmPage.SetActive(false);
-        _system.SetSelectedGameObject(DeleteLBDataButton);
+        
         File.WriteAllText(Application.persistentDataPath + "/LeaderBoard.txt", "");
 
         options.UpdateSettings();
         GameManager.Instance.SoundManager.PlayNonDiageticSound("Blip");
+
+        if (GameManager.Instance.InputManager.isArcade) _system.SetSelectedGameObject(ResumeButton);
+
+        else _system.SetSelectedGameObject(DeleteLBDataButton);
 
     }
 
     public void OnCancelLBDelete()
     {
         LBDataConfirmPage.SetActive(false);
-        _system.SetSelectedGameObject(DeleteLBDataButton);
         GameManager.Instance.SoundManager.PlayNonDiageticSound("Blip");
+        if (GameManager.Instance.InputManager.isArcade) _system.SetSelectedGameObject(ResumeButton);
+
+        else _system.SetSelectedGameObject(DeleteLBDataButton);
 
     }
 

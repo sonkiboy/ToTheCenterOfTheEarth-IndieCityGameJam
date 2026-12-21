@@ -5,6 +5,9 @@ public class InsectQueenBehavior : Enemy
 {
     #region Object and COmponents
 
+    GameObject bossObject;
+    GameObject entranceWarning;
+    ParticleSystem entranceFog;
     private Animator queenAnimator;
     private ParticleSystem explosionParticle;
 
@@ -27,12 +30,16 @@ public class InsectQueenBehavior : Enemy
     // Start is called before the first frame update
     void Start()
     {
-        damageFlash = GetComponentsInChildren<Renderer>();
-        queenAnimator = GetComponent<Animator>();
-        bossCollider = GetComponent<BoxCollider2D>();
-        warningBarController = GetComponentInChildren<WarningBarController>();
-        explosionParticle = GetComponentInChildren<ParticleSystem>();
-        lazerSprite = transform.Find("Lazer").gameObject.GetComponent<SpriteRenderer>();
+        bossObject = transform.Find("Boss").gameObject;
+        entranceWarning = transform.Find("EntranceWarning").gameObject;
+        entranceFog = transform.Find("WarningSmoke").GetComponent<ParticleSystem>();
+
+        damageFlash = bossObject.GetComponentsInChildren<Renderer>();
+        queenAnimator = bossObject.GetComponent<Animator>();
+        bossCollider = bossObject.GetComponent<BoxCollider2D>();
+        warningBarController = bossObject.GetComponentInChildren<WarningBarController>();
+        explosionParticle = bossObject.GetComponentInChildren<ParticleSystem>();
+        lazerSprite = bossObject.transform.Find("Lazer").gameObject.GetComponent<SpriteRenderer>();
 
         StartCoroutine(EntranceSequence());
         StartCoroutine(BreakTiles());
@@ -46,11 +53,16 @@ public class InsectQueenBehavior : Enemy
 
     IEnumerator EntranceSequence()
     {
-        // move off screen
+        entranceFog.Play();
+        entranceWarning.SetActive(true);
+        yield return new WaitForSeconds(3f);
+        entranceWarning.SetActive(false);
+
+
         queenAnimator.SetTrigger("MoveOnScreen");
 
         yield return new WaitForSeconds(2f);
-
+        entranceFog.Stop();
         StartCoroutine(BattleSequence());
 
         yield return null;

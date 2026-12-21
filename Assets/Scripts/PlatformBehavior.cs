@@ -50,14 +50,14 @@ public class PlatformBehavior : MonoBehaviour
 
                     StartCoroutine(DrainPlayer());
 
-                    if (blockGenerator.Layers[blockGenerator.CurrentLayerIndex].Name == "The Crust")
-                    {
-                        GameManager.Instance.ArcadeLEDs.SetCabinetLights(ArcadeLightManager.LightModes.alert, 0);
-                    }
-                    else if (blockGenerator.Layers[blockGenerator.CurrentLayerIndex].Name == "The Jungle")
-                    {
-                        GameManager.Instance.ArcadeLEDs.SetCabinetLights(ArcadeLightManager.LightModes.alert, 1);
-                    }
+                    //if (blockGenerator.Layers[blockGenerator.CurrentLayerIndex].Name == "The Crust")
+                    //{
+                    //    GameManager.Instance.ArcadeLEDs.SetCabinetLights(ArcadeLightManager.LightModes.alert, 0);
+                    //}
+                    //else if (blockGenerator.Layers[blockGenerator.CurrentLayerIndex].Name == "The Jungle")
+                    //{
+                    //    GameManager.Instance.ArcadeLEDs.SetCabinetLights(ArcadeLightManager.LightModes.alert, 1);
+                    //}
 
                 }
 
@@ -80,14 +80,14 @@ public class PlatformBehavior : MonoBehaviour
 
                 StopCoroutine(DrainPlayer());
 
-                if (blockGenerator.Layers[blockGenerator.CurrentLayerIndex].Name == "The Crust")
-                {
-                    GameManager.Instance.ArcadeLEDs.SetCabinetLights(ArcadeLightManager.LightModes.fade, 0);
-                }
-                else if (blockGenerator.Layers[blockGenerator.CurrentLayerIndex].Name == "The Jungle")
-                {
-                    GameManager.Instance.ArcadeLEDs.SetCabinetLights(ArcadeLightManager.LightModes.fade, 1);
-                }
+                //if (blockGenerator.Layers[blockGenerator.CurrentLayerIndex].Name == "The Crust")
+                //{
+                //    GameManager.Instance.ArcadeLEDs.SetCabinetLights(ArcadeLightManager.LightModes.fade, 0);
+                //}
+                //else if (blockGenerator.Layers[blockGenerator.CurrentLayerIndex].Name == "The Jungle")
+                //{
+                //    GameManager.Instance.ArcadeLEDs.SetCabinetLights(ArcadeLightManager.LightModes.fade, 1);
+                //}
             }
 
 

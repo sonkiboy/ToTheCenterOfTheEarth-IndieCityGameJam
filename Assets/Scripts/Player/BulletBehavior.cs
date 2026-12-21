@@ -42,30 +42,41 @@ public class BulletBehavior : Bullet
 
         if (!IsEnemyBullet)
         {
-            //Debug.Log($"Detected collision : {collision.gameObject.name}");
-
-            GameManager.Instance.SoundManager.PlaySoundOnObject("BulletHit", this.gameObject);
-
-            TileBehavior tb = collision.gameObject.GetComponent<TileBehavior>();
-            Enemy enemy = collision.gameObject.GetComponent<Enemy>();
-
-
-            if (tb != null)
+            if (collision.gameObject.layer == LayerMask.NameToLayer("PhysicsObject"))
             {
-                if (GameManager.Instance.PowerManager != null) tb.DamageTile(true, GameManager.Instance.CurrentGun.DamageLevels[GameManager.Instance.PowerManager.DamagePowerCount]);
-                else tb.DamageTile(true, GameManager.Instance.CurrentGun.DamageLevels[GameManager.Instance.PowerManager.DamagePowerCount]);
+                collision.attachedRigidbody.AddForce(this.transform.right * 5f,ForceMode2D.Impulse);
 
+                Debug.Log($"Sending {collision.gameObject.name} in {this.transform.right} with magnitude of 200");
+                Destroy(gameObject);
 
             }
-            else if (enemy != null)
-            {
-                GameManager.Instance.SoundManager.PlaySoundOnObject("EnemyHit", enemy.gameObject);
+            else
+            {//Debug.Log($"Detected collision : {collision.gameObject.name}");
 
-                if (GameManager.Instance.PowerManager != null) enemy.Health -= GameManager.Instance.CurrentGun.DamageLevels[GameManager.Instance.PowerManager.DamagePowerCount];
-                else enemy.Health -= (Damage + ExtraDamage);
+                GameManager.Instance.SoundManager.PlaySoundOnObject("BulletHit", this.gameObject);
+                Enemy enemy;
+                TileBehavior tb = collision.gameObject.GetComponent<TileBehavior>();
+                if (collision.transform.parent != null)  enemy = collision.transform.parent.gameObject.GetComponent<Enemy>();
+                else  enemy = collision.transform.gameObject.GetComponent<Enemy>();
+
+
+                if (tb != null)
+                {
+                    if (GameManager.Instance.PowerManager != null) tb.DamageTile(true, GameManager.Instance.CurrentGun.DamageLevels[GameManager.Instance.PowerManager.DamagePowerCount]);
+                    else tb.DamageTile(true, GameManager.Instance.CurrentGun.DamageLevels[GameManager.Instance.PowerManager.DamagePowerCount]);
+
+
+                }
+                else if (enemy != null)
+                {
+                    GameManager.Instance.SoundManager.PlaySoundOnObject("EnemyHit", enemy.gameObject);
+
+                    if (GameManager.Instance.PowerManager != null) enemy.Health -= GameManager.Instance.CurrentGun.DamageLevels[GameManager.Instance.PowerManager.DamagePowerCount];
+                    else enemy.Health -= (Damage + ExtraDamage);
+                }
+
+                Destroy(gameObject);
             }
-
-            Destroy(gameObject);
         }
         else
         {

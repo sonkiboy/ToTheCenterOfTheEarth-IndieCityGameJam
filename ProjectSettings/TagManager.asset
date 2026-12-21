@@ -23,8 +23,8 @@ TagManager:
   - Hitbox
   - Enemy
   - PickUp
-  - 
-  - 
+  - Outline
+  - PhysicsObject
   - 
   - 
   - 

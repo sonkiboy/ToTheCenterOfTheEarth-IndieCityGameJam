@@ -46,37 +46,38 @@ public class OverlayUI : MonoBehaviour
 
     IEnumerator RunCountdown()
     {
-        GameObject three = CountdownParent.transform.GetChild(0).gameObject;
-        GameObject two = CountdownParent.transform.GetChild(1).gameObject;
-        GameObject one = CountdownParent.transform.GetChild(2).gameObject;
-        GameObject go = CountdownParent.transform.GetChild(3).gameObject;
+        //GameObject three = CountdownParent.transform.GetChild(0).gameObject;
+        //GameObject two = CountdownParent.transform.GetChild(1).gameObject;
+        //GameObject one = CountdownParent.transform.GetChild(2).gameObject;
+        //GameObject go = CountdownParent.transform.GetChild(3).gameObject;
 
-        three.SetActive(true);
+        //three.SetActive(true);
+        GameManager.Instance.StatTracker.TitleAnimator.SetTrigger("CountDown");
         GameManager.Instance.SoundManager.PlayNonDiageticSound("Blip");
 
         yield return new WaitForSeconds(1);
-        three.SetActive(false);
-        two.SetActive(true);
+        //three.SetActive(false);
+        //two.SetActive(true);
         GameManager.Instance.SoundManager.PlayNonDiageticSound("Blip");
 
         yield return new WaitForSeconds(1);
-        two.SetActive(false);
-        one.SetActive(true);
+        //two.SetActive(false);
+        //one.SetActive(true);
         GameManager.Instance.SoundManager.PlayNonDiageticSound("Blip");
 
         yield return new WaitForSeconds(1);
-        one.SetActive(false);
-        go.SetActive(true);
+        //one.SetActive(false);
+        //go.SetActive(true);
         GameManager.Instance.SoundManager.PlayNonDiageticSound("Blip");
 
         GameManager.Instance.SoundManager.PlayNonDiageticSound(GameManager.Instance.BlockGenerator.Layers[GameManager.Instance.BlockGenerator.CurrentLayerIndex].ThemeMusic + "Start");
 
 
         yield return new WaitForSeconds(3);
-        three.SetActive(false);
-        two.SetActive(false);
-        one.SetActive(false);
-        go.SetActive(false);
+        //three.SetActive(false);
+        //two.SetActive(false);
+        //one.SetActive(false);
+        //go.SetActive(false);
 
 
     }

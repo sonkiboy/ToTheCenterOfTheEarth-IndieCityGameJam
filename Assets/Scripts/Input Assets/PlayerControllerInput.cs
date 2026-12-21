@@ -1227,6 +1227,15 @@ public partial class @PlayerControllerInput: IInputActionCollection2, IDisposabl
                     ""processors"": """",
                     ""interactions"": """",
                     ""initialStateCheck"": false
+                },
+                {
+                    ""name"": ""DeleteLeaderboard"",
+                    ""type"": ""Button"",
+                    ""id"": ""58d36410-9028-4108-8b49-24fe036286c5"",
+                    ""expectedControlType"": """",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": false
                 }
             ],
             ""bindings"": [
@@ -1249,6 +1258,17 @@ public partial class @PlayerControllerInput: IInputActionCollection2, IDisposabl
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""ChangePallete"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""3b639425-a7e6-4dac-88e5-6117e830fe72"",
+                    ""path"": ""<Keyboard>/9"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""DeleteLeaderboard"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -1336,6 +1356,7 @@ public partial class @PlayerControllerInput: IInputActionCollection2, IDisposabl
         // Debug
         m_Debug = asset.FindActionMap("Debug", throwIfNotFound: true);
         m_Debug_ChangePallete = m_Debug.FindAction("ChangePallete", throwIfNotFound: true);
+        m_Debug_DeleteLeaderboard = m_Debug.FindAction("DeleteLeaderboard", throwIfNotFound: true);
     }
 
     ~@PlayerControllerInput()
@@ -1710,6 +1731,7 @@ public partial class @PlayerControllerInput: IInputActionCollection2, IDisposabl
     private readonly InputActionMap m_Debug;
     private List<IDebugActions> m_DebugActionsCallbackInterfaces = new List<IDebugActions>();
     private readonly InputAction m_Debug_ChangePallete;
+    private readonly InputAction m_Debug_DeleteLeaderboard;
     /// <summary>
     /// Provides access to input actions defined in input action map "Debug".
     /// </summary>
@@ -1725,6 +1747,10 @@ public partial class @PlayerControllerInput: IInputActionCollection2, IDisposabl
         /// Provides access to the underlying input action "Debug/ChangePallete".
         /// </summary>
         public InputAction @ChangePallete => m_Wrapper.m_Debug_ChangePallete;
+        /// <summary>
+        /// Provides access to the underlying input action "Debug/DeleteLeaderboard".
+        /// </summary>
+        public InputAction @DeleteLeaderboard => m_Wrapper.m_Debug_DeleteLeaderboard;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -1754,6 +1780,9 @@ public partial class @PlayerControllerInput: IInputActionCollection2, IDisposabl
             @ChangePallete.started += instance.OnChangePallete;
             @ChangePallete.performed += instance.OnChangePallete;
             @ChangePallete.canceled += instance.OnChangePallete;
+            @DeleteLeaderboard.started += instance.OnDeleteLeaderboard;
+            @DeleteLeaderboard.performed += instance.OnDeleteLeaderboard;
+            @DeleteLeaderboard.canceled += instance.OnDeleteLeaderboard;
         }
 
         /// <summary>
@@ -1768,6 +1797,9 @@ public partial class @PlayerControllerInput: IInputActionCollection2, IDisposabl
             @ChangePallete.started -= instance.OnChangePallete;
             @ChangePallete.performed -= instance.OnChangePallete;
             @ChangePallete.canceled -= instance.OnChangePallete;
+            @DeleteLeaderboard.started -= instance.OnDeleteLeaderboard;
+            @DeleteLeaderboard.performed -= instance.OnDeleteLeaderboard;
+            @DeleteLeaderboard.canceled -= instance.OnDeleteLeaderboard;
         }
 
         /// <summary>
@@ -1973,5 +2005,12 @@ public partial class @PlayerControllerInput: IInputActionCollection2, IDisposabl
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnChangePallete(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "DeleteLeaderboard" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnDeleteLeaderboard(InputAction.CallbackContext context);
     }
 }

@@ -46,7 +46,7 @@ public class BossManager : MonoBehaviour
         {
             case Bosses.InsectQueen:
 
-                spawnedBoss = Instantiate(InsectQueenPrefab, new Vector3(0, 2.5f, 1), Quaternion.identity, Camera.main.transform);
+                spawnedBoss = Instantiate(InsectQueenPrefab, Camera.main.transform.position + new Vector3(0, 2.5f, 1), Quaternion.identity, Camera.main.transform);
                 spawnedBoss.GetComponent<Enemy>().OnEnemyDeath += OnBossFightEnd;
 
                 break;

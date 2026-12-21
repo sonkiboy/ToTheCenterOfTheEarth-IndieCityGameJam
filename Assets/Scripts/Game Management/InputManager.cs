@@ -21,6 +21,8 @@ public class InputManager : MonoBehaviour
 
     public InputAction DebugColorChange;
 
+    public InputAction DebugResetLeaderBoard;
+
     public bool isController = false;
     public bool isKeyboard = false;
     public bool isArcade = false;
@@ -45,6 +47,7 @@ public class InputManager : MonoBehaviour
         AnyInput = inputManager.UI.AnyButton;
 
         DebugColorChange = inputManager.Debug.ChangePallete;
+        DebugResetLeaderBoard = inputManager.Debug.DeleteLeaderboard;
     }
 
     private void OnEnable()
@@ -65,7 +68,7 @@ public class InputManager : MonoBehaviour
 
         DebugColorChange.Enable();
         //DebugColorChange.performed += OnColorChangeDebugPress;
-
+        DebugResetLeaderBoard.Enable();
 
 
     }
@@ -87,6 +90,8 @@ public class InputManager : MonoBehaviour
 
         DebugColorChange.Disable();
         DebugColorChange.performed -= OnMenuDebugPress;
+
+        DebugResetLeaderBoard.Disable();
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created

@@ -155,9 +155,27 @@ public class GunBehavior : MonoBehaviour
     // Spawns a bullet facing the same direction as the gun, apply any additonal damage this gun gives its bullets, and play the fire sound
     public void Fire()
     {
+        
+
         GameObject bullet = Instantiate(Settings.Bullet, this.transform.position + (this.transform.right * BulletSpawnOffset), this.transform.rotation);
+        
+        Bullet bulletData = bullet.GetComponent<Bullet>();
+        bulletData.ExtraDamage = AdditionalDamage;
+
+        // hit box around gun for any up close and personal enemy action ;)
+        Collider2D[] foundEnemies = Physics2D.OverlapBoxAll(this.transform.position + this.transform.right, new Vector2(.5f, .5f), this.transform.rotation.eulerAngles.z,LayerMask.GetMask("Enemy"));
+        if (foundEnemies.Length > 0)
+        {
+            foreach (var enemy in foundEnemies)
+            {
+                Enemy enemyBehaviour = enemy.GetComponent<Enemy>();
+                if (enemyBehaviour != null)
+                {
+                    enemyBehaviour.Health -= bulletData.ExtraDamage + bulletData.Damage;
+                }
+            }
+        }
         GameManager.Instance.SoundManager.PlaySoundOnObject("PlayerShoot", this.gameObject);
-        bullet.GetComponent<Bullet>().ExtraDamage = AdditionalDamage;
     }
 
     IEnumerator BeamFireRoutine()

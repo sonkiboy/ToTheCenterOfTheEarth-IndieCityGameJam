@@ -60,19 +60,19 @@ public class TankArmBehavior : MonoBehaviour
                     {
                         stepTargetPos = (Vector2)TargetTrans.position + InvalidLocalBounds / 2;
                     }
-                    Debug.Log("Leg distance strained, breaking from cool down");
+                    //Debug.Log("Leg distance strained, breaking from cool down");
                     break;
                 }
 
                 if (FootObj.transform.position.y > TargetTrans.position.y + InvalidLocalBounds.y)
                 {
-                    Debug.Log($"Leg is too far Up from the target. Moving to {(Vector2)TargetTrans.position - InvalidLocalBounds / 2} (Target Pos: {(Vector2)TargetTrans.position})");
+                    //Debug.Log($"Leg is too far Up from the target. Moving to {(Vector2)TargetTrans.position - InvalidLocalBounds / 2} (Target Pos: {(Vector2)TargetTrans.position})");
                     stepTargetPos = (Vector2)TargetTrans.position - InvalidLocalBounds / 2;
                     break;
                 }
                 else if (FootObj.transform.position.y < TargetTrans.position.y - InvalidLocalBounds.y)
                 {
-                    Debug.Log($"Leg is too far Down from the target. Moving to {(Vector2)TargetTrans.position + InvalidLocalBounds / 2} (Target Pos: {(Vector2)TargetTrans.position})");
+                    //Debug.Log($"Leg is too far Down from the target. Moving to {(Vector2)TargetTrans.position + InvalidLocalBounds / 2} (Target Pos: {(Vector2)TargetTrans.position})");
 
                     stepTargetPos = (Vector2)TargetTrans.position + InvalidLocalBounds / 2;
 

@@ -110,7 +110,8 @@ public class StatTracker : MonoBehaviour
 
     public void SetGemHealBar(float percentage)
     {
-        GemHealBar.sizeDelta = new Vector2(Mathf.Lerp(.1f, 29, percentage), 3);
+        GemHealBar.sizeDelta = new Vector2(Mathf.RoundToInt(Mathf.Lerp(0, 29, percentage)), 3);
+
     }
 
     public void SetGemHealScore(int score)

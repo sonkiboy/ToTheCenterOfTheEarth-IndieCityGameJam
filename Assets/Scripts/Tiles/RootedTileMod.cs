@@ -58,10 +58,16 @@ public class RootedTileMod : MonoBehaviour
         Destroy(rootOverlay);
 
         // start the destroy sequence
-        StartCoroutine(RootBreakDelay(destroyDelayTime));
+        //StartCoroutine(RootBreakDelay(destroyDelayTime));
     }
     void OnRootDamaged(object sender, EventArgs e)
     {
+        if(tile.isActiveAndEnabled == false)
+        {
+            tile.OnTileHealthChange -= OnRootDamaged;
+            return;
+
+        }
         if (tile.Health <= originalTileHealth)
         {
             // unsub the event so this only ever triggers once

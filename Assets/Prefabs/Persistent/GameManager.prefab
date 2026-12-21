@@ -64,6 +64,7 @@ MonoBehaviour:
   LowResCamera: {fileID: 0}
   MainCamera: {fileID: 0}
   ArcadeLEDs: {fileID: 1007105145765103074}
+  DEBUGMASTERTOGGLE: 0
   gun: {fileID: 11400000, guid: 6c59b8e8da49abe45a201a84ebffabf0, type: 2}
   CenterScreen: {fileID: 0}
   Player: {fileID: 0}
@@ -279,6 +280,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PopUpManager
   PowerPopUp: {fileID: 431553466246730587, guid: 83be3b0d7e1e3da4493ad1aaf2da1b4d, type: 3}
   FuelIncreasePopUp: {fileID: 4784901686420563989, guid: 8cf8aa5cf3591a643a2b5fec80ee7a06, type: 3}
+  GemHealPopUp: {fileID: 431553466246730587, guid: 85a170fa72cb06e4588a13f81ce3cd2a, type: 3}
 --- !u!114 &8306201206735521034
 MonoBehaviour:
   m_ObjectHideFlags: 0

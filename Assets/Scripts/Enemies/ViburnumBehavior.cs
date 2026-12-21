@@ -3,6 +3,9 @@ using UnityEngine;
 
 public class ViburnumBehavior : Enemy
 {
+    [SerializeField] ParticleSystem WarningFog;
+    [SerializeField] GameObject WarningArea;
+
     private Transform head;
     private Animator animator;
     public GameObject PetalBulletPrefab;
