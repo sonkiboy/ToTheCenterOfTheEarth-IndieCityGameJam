@@ -212,6 +212,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SonarBatBehavior
   damageFlash:
   - {fileID: 8550990731769158859}
+  deathAnimation: {fileID: 8307566449036184950, guid: 6505d91d7d77616468589af92eeb1ae6, type: 3}
   TreasureReward: 10
   FuelReward: 15
   CollisionDamage: 1

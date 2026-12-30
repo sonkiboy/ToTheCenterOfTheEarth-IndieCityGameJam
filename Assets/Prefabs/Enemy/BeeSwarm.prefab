@@ -116,6 +116,7 @@ MonoBehaviour:
   Target: {fileID: 0}
   targetPosition: {x: 0, y: 0}
   OffsetDistance: 0
+  MaxVelocity: 4
 --- !u!114 &6625732412577773877
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -128,7 +129,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 64c13f9bd3a9a4345bc0d734c44db276, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  damageFlash: []
+  damageFlash:
+  - {fileID: 212470554330757776}
+  deathAnimation: {fileID: 8307566449036184950, guid: 6505d91d7d77616468589af92eeb1ae6, type: 3}
   TreasureReward: 10
   FuelReward: 15
   CollisionDamage: 1

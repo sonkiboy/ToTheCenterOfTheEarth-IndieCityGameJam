@@ -6,6 +6,7 @@ public class FireFlyBehavior : Enemy
     FlyingEnemy flyingComp;
     Animator animator;
 
+
     public GameObject BulletPrefab;
     public float ChargeTime = .5f;
     public float CoolDownTime = 3f;

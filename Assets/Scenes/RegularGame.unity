@@ -29616,7 +29616,7 @@ MonoBehaviour:
   DrillRate: 4
   DrillDamage: 4
   MaxFuel: 200
-  FuelPerSecond: 14
+  FuelPerSecond: 15
   HealthDrainRate: 3
 --- !u!1 &892910916
 GameObject:
@@ -60110,7 +60110,7 @@ PrefabInstance:
       objectReference: {fileID: 1948679562}
     - target: {fileID: 8627713085867861884, guid: 60ae7f081a6e63a4daa88089bf6c6efd, type: 3}
       propertyPath: DEBUGMASTERTOGGLE
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

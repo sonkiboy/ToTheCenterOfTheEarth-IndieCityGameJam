@@ -50,6 +50,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   damageFlash:
   - {fileID: 0}
+  deathAnimation: {fileID: 8307566449036184950, guid: 6505d91d7d77616468589af92eeb1ae6, type: 3}
   TreasureReward: 100
   FuelReward: 15
   CollisionDamage: 1
@@ -117,7 +118,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.012334168, y: 0.3743552}
+  m_Offset: {x: 0.012334168, y: 0}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -156,7 +157,7 @@ Transform:
   m_GameObject: {fileID: 6270727514930643803}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: -0.37499997, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -208,7 +209,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -879296729
-  m_SortingLayer: -1
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 2517412819100388647, guid: ccaf3a2aae83546499178f4bdadff520, type: 3}
@@ -269,7 +270,7 @@ Transform:
   m_GameObject: {fileID: 8720767325137058117}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.5, y: 0.36, z: 0}
+  m_LocalPosition: {x: -0.5, y: -0.014999986, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

@@ -1,10 +1,13 @@
 using System;
 using System.Collections;
+using Unity.Mathematics;
 using UnityEngine;
 
 public class Enemy : MonoBehaviour
 {
     [SerializeField] protected Renderer[] damageFlash;
+    [SerializeField] protected GameObject deathAnimation;
+    protected Rigidbody2D rb;
 
 
     public int TreasureReward = 10;
@@ -64,6 +67,7 @@ public class Enemy : MonoBehaviour
         {
             GameObject.FindAnyObjectByType<GameManager>().StateChanged += OnGameOver;
         }
+        rb = GetComponent<Rigidbody2D>();
 
     }
 
@@ -92,6 +96,11 @@ public class Enemy : MonoBehaviour
         if (OnEnemyDeath != null)
         {
             OnEnemyDeath.Invoke(this, this);
+        }
+
+        if(deathAnimation != null)
+        {
+            Instantiate(deathAnimation, this.transform.position, Quaternion.identity);
         }
         Destroy(this.gameObject);
 
