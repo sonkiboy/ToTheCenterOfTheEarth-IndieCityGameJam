@@ -193,7 +193,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SonarBulletBehavior
   Damage: 5
-  DestroyTime: 3
+  DestroyTime: 2
   ExtraDamage: 0
   HitSound:
     idInternal: 0
@@ -206,6 +206,7 @@ MonoBehaviour:
   IsEnemyBullet: 1
   rb: {fileID: 5285241821634052846}
   Speed: 0.1
+  DoesIgnite: 0
   MaxScaleSize: 2
   MovementCurve:
     serializedVersion: 2
@@ -232,4 +233,3 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   MaxDistance: 7
-  Speed: 0.1

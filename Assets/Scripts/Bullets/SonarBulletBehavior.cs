@@ -30,7 +30,7 @@ public class SonarBulletBehavior : BulletBehavior
 
 
         Vector2 target = origin + ((Vector2)this.transform.right * MaxDistance);
-        Debug.Log($"Origin: {origin}  Target: {target} Dir: {(Vector2)this.transform.forward}");
+        //Debug.Log($"Origin: {origin}  Target: {target} Dir: {(Vector2)this.transform.forward}");
 
         for (int i = 0; i < incriments; i++)
         {

@@ -110,6 +110,7 @@ MonoBehaviour:
   Damage: 5
   DestroyTime: 5
   ExtraDamage: 0
+  bulletHitAnim: {fileID: 8479172258024985598, guid: 389a63691dc4c994e96e931bed414f59, type: 3}
   HitSound:
     idInternal: 0
     valueGuidInternal: 
@@ -121,6 +122,7 @@ MonoBehaviour:
   IsEnemyBullet: 0
   rb: {fileID: 0}
   Speed: 8
+  DoesIgnite: 0
 --- !u!50 &8701137524217068109
 Rigidbody2D:
   serializedVersion: 5

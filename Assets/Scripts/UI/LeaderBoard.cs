@@ -273,7 +273,32 @@ public class LeaderBoard : MonoBehaviour
             oldList.Insert(insertIndex + 1, score.ToString());
         }
 
+        bool highestSkiped = false;
 
+        for (int i = 0; i < oldList.Count;)
+        {
+            if (oldList[i] == name)
+            {
+                if (highestSkiped == false)
+                {
+                    highestSkiped = true;
+                    i++;
+                }
+                else
+                {
+                    // remove the name
+                    oldList.RemoveAt(i);
+                    //removing the name causes the score to take its index position in the list, remove that too
+                    oldList.RemoveAt(i);
+                }
+            }
+            else i++;
+        }
+    
+
+
+
+        // creating the string of all the names to write to file
         string newSave = string.Empty;
 
         for (int i = 0; i < oldList.Count; i++)

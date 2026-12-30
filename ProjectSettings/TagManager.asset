@@ -58,11 +58,14 @@ TagManager:
   - name: InfrontRock
     uniqueID: 3415670567
     locked: 0
+  - name: Stats
+    uniqueID: 1387516119
+    locked: 0
   - name: Player
     uniqueID: 630710391
     locked: 0
   - name: UI
-    uniqueID: 1387516119
+    uniqueID: 350672989
     locked: 0
   m_RenderingLayers:
   - Default

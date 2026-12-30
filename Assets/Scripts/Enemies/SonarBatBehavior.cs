@@ -36,11 +36,13 @@ public class SonarBatBehavior : Enemy
             yield return new WaitForSeconds(ChargeTime);
             animator.SetTrigger("Fire");
 
-            Instantiate(BulletPrefab, this.transform.position, Quaternion.LookRotation(Vector3.forward, (flyingComp.Target.transform.position - this.transform.position).normalized) * Quaternion.Euler(0, 0, 90));
+            Quaternion rotation = Quaternion.LookRotation(Vector3.forward, (flyingComp.Target.transform.position - this.transform.position).normalized) * Quaternion.Euler(0, 0, 90);
+
+            Instantiate(BulletPrefab, this.transform.position, rotation);
             yield return new WaitForSeconds(FireRate);
-            Instantiate(BulletPrefab, this.transform.position, Quaternion.LookRotation(Vector3.forward, (flyingComp.Target.transform.position - this.transform.position).normalized) * Quaternion.Euler(0, 0, 90));
+            Instantiate(BulletPrefab, this.transform.position, rotation);
             yield return new WaitForSeconds(FireRate);
-            Instantiate(BulletPrefab, this.transform.position, Quaternion.LookRotation(Vector3.forward, (flyingComp.Target.transform.position - this.transform.position).normalized) * Quaternion.Euler(0, 0, 90));
+            Instantiate(BulletPrefab, this.transform.position, rotation);
             yield return new WaitForSeconds(FireRate);
 
             yield return new WaitForSeconds(ChargeTime / 2);

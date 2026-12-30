@@ -225,7 +225,7 @@ public class BlockGenerator : MonoBehaviour
                     nextChunkOrigin += chunkSize.y;
                 }
 
-                Debug.Log($"INFO:\nCurrent Layer: {CurrentLayer}\nStage Height: {stageHeight}\nRemainder Height: {remainderHeight}\nnext spawn level: {nextSpawnLevel}");
+                //Debug.Log($"INFO:\nCurrent Layer: {CurrentLayer}\nStage Height: {stageHeight}\nRemainder Height: {remainderHeight}\nnext spawn level: {nextSpawnLevel}");
 
 
                 //Debug.Log("Generating Chunk, next will be at: " +  nextSpawnLevel);
@@ -1234,10 +1234,10 @@ public class BlockGenerator : MonoBehaviour
         GameManager.Instance.SoundManager.PlayNonDiageticSound(Layers[CurrentLayerIndex].ThemeMusic + "Start");
 
 
-        //if (GameManager.Instance.GameOptions.IsStaticColorsOn == false)
-        //{
-        //    GameManager.Instance.PaletteManager.ChangePalette(1.5f, Layers[CurrentLayerIndex].LayerPallete[0], Layers[CurrentLayerIndex].LayerPallete[1], Layers[CurrentLayerIndex].LayerPallete[2], Layers[CurrentLayerIndex].LayerPallete[3]);
-        //}
+        if (GameManager.Instance.GameOptions.IsStaticColorsOn == false)
+        {
+            GameManager.Instance.PaletteManager.ChangePalette(1.5f, Layers[CurrentLayerIndex].LayerPallete[0], Layers[CurrentLayerIndex].LayerPallete[1], Layers[CurrentLayerIndex].LayerPallete[2], Layers[CurrentLayerIndex].LayerPallete[3]);
+        }
 
         //if (Layers[CurrentLayerIndex].Name == "The Crust")
         //{

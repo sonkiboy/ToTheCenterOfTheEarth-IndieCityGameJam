@@ -42,6 +42,8 @@ public class BulletBehavior : Bullet
 
         if (!IsEnemyBullet)
         {
+            Instantiate(bulletHitAnim, collision.ClosestPoint(this.transform.position),Quaternion.Euler(0,0,Random.Range(0,360)));
+
             if (collision.gameObject.layer == LayerMask.NameToLayer("PhysicsObject"))
             {
                 collision.attachedRigidbody.AddForce(this.transform.right * 5f,ForceMode2D.Impulse);

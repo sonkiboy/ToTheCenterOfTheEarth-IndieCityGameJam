@@ -121,7 +121,7 @@ public class GameOver : MonoBehaviour, ISceneUpdate
             EndUi = GameObject.Find("EndCanvas").gameObject;
             LeaderBoard = EndUi.transform.Find("LeaderBoard").gameObject;
             boardComponent = LeaderBoard.GetComponent<LeaderBoard>();
-            BlackBG = EndUi.transform.Find("DeathBackground").gameObject;
+            BlackBG = GameManager.Instance.Overlay.transform.Find("DeathBackground").gameObject;
             highScore = EndUi.transform.Find("HighScore").gameObject;
         }
         else

@@ -18,6 +18,7 @@ public class GunSettings : ScriptableObject
     public float FireSpeed = .5f;
     public float[] ReloadSpeedLevels = new float[6];
     public int PierceCount = 1;
+    public int BurstBulletCount = 3;
     public AK.Wwise.Event ShootEvent;
 
 }

@@ -6,6 +6,7 @@ public class Enemy : MonoBehaviour
 {
     [SerializeField] protected Renderer[] damageFlash;
 
+
     public int TreasureReward = 10;
     public int FuelReward = 15;
     public bool CollisionDamage = true;
@@ -25,7 +26,7 @@ public class Enemy : MonoBehaviour
                     OnEnemyDamaged.Invoke(this, this);
                 }
 
-                StartCoroutine(DamageFlash(.1f));
+                StartCoroutine(DamageFlash(.2f));
                 OnTakenDamage();
             }
 

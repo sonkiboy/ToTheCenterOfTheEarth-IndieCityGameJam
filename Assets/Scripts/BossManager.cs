@@ -1,4 +1,6 @@
+using System;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class BossManager : MonoBehaviour
 {
@@ -6,6 +8,8 @@ public class BossManager : MonoBehaviour
 
     Camera cam;
     BlockGenerator blockGenerator;
+
+    BossBarUI healthBar;
 
     #endregion
 
@@ -19,12 +23,16 @@ public class BossManager : MonoBehaviour
     [SerializeField] GameObject InsectQueenPrefab;
     [SerializeField] GameObject ViburnumPrefab;
 
-
+    public EventHandler<GameObject> OnBossSpawned;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         blockGenerator = GetComponent<BlockGenerator>();
+
+        SceneManager.activeSceneChanged += OnSceneChanged;
+        OnSceneChanged(SceneManager.GetActiveScene(), SceneManager.GetActiveScene());
+
         //StartBossFight(Bosses.InsectQueen);
     }
 
@@ -38,7 +46,8 @@ public class BossManager : MonoBehaviour
     {
         GameManager.Instance.CurrentState = GameManager.GameStates.Boss;
         GameManager.Instance.StatTracker.TurnOnBoss();
-        GameObject spawnedBoss;
+        GameObject spawnedBoss = null;
+        Enemy bossComponent = null;
 
 
 
@@ -47,23 +56,37 @@ public class BossManager : MonoBehaviour
             case Bosses.InsectQueen:
 
                 spawnedBoss = Instantiate(InsectQueenPrefab, Camera.main.transform.position + new Vector3(0, 2.5f, 1), Quaternion.identity, Camera.main.transform);
-                spawnedBoss.GetComponent<Enemy>().OnEnemyDeath += OnBossFightEnd;
+                bossComponent = spawnedBoss.GetComponent<Enemy>();
+                bossComponent.OnEnemyDeath += OnBossFightEnd;
 
                 break;
 
             case Bosses.Viburnum:
 
                 spawnedBoss = Instantiate(ViburnumPrefab, GameManager.Instance.Platform.transform.position, Quaternion.identity, Camera.main.transform);
-                spawnedBoss.GetComponentInChildren<Enemy>().OnEnemyDeath += OnBossFightEnd;
+                bossComponent = spawnedBoss.GetComponentInChildren<Enemy>();
+                bossComponent.OnEnemyDeath += OnBossFightEnd;
 
 
                 break;
         }
+        healthBar.OnBossStarted(this, bossComponent);
+
+
+        if (OnBossSpawned  != null)
+        {
+
+            OnBossSpawned.Invoke(this,spawnedBoss);
+        }
+
     }
 
     private void OnBossFightEnd(object sender, Enemy boss)
     {
         boss.OnEnemyDeath -= OnBossFightEnd;
+
+        boss.OnEnemyDamaged-=healthBar.OnBossHealthChanged;
+
         GameManager.Instance.CurrentState = GameManager.GameStates.RegularGame;
         GameManager.Instance.StatTracker.TurnOffBoss(true);
         GameManager.Instance.Platform.IncreaseFuelRate(.1f);
@@ -72,5 +95,8 @@ public class BossManager : MonoBehaviour
 
     }
 
-
+    public void OnSceneChanged(Scene Current, Scene Next)
+    {
+        healthBar = GameObject.Find("BossHealthBar").GetComponent<BossBarUI>();
+    }
 }

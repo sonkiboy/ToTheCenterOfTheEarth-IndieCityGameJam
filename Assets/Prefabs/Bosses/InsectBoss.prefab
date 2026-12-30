@@ -5840,7 +5840,7 @@ ParticleSystemRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 1387516119
-  m_SortingLayer: 6
+  m_SortingLayer: 5
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_RenderMode: 0
@@ -6019,7 +6019,7 @@ MonoBehaviour:
   FuelReward: 15
   CollisionDamage: 1
   hp: 650
-  Downtime: 11
+  Downtime: 6
   ChargeTime: 4
   FireDurration: 5
   RewardChest: {fileID: 2107733984899341791, guid: 1418aa720cd1a174283426c24cb1ce44, type: 3}
@@ -6795,7 +6795,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4186295210482241149, guid: d746c76b6ab380b4ca1a7e58223f4c84, type: 3}
       propertyPath: m_SortingLayer
-      value: 6
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 4186295210482241149, guid: d746c76b6ab380b4ca1a7e58223f4c84, type: 3}
       propertyPath: m_SortingOrder

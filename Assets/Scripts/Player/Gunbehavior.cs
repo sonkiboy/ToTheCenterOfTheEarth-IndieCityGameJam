@@ -111,6 +111,11 @@ public class GunBehavior : MonoBehaviour
                     StartCoroutine(BeamFireRoutine());
                     break;
 
+                case (GunSettings.BulletMode.Burst):
+
+                    StartCoroutine (BurstFireRoutine());
+                    break;
+
             }
         }
     }
@@ -144,13 +149,61 @@ public class GunBehavior : MonoBehaviour
                     yield return new WaitForSeconds(Settings.FireSpeed * .05f);
                 }
             }
-            
+
 
             // once the button is released, set is firing to false
             isFiring = false;
             yield return null;
         }
     }
+
+    IEnumerator BurstFireRoutine()
+    {
+
+        // check if the player isn't already firing, this should be checked before the routine is started to prevent excess coroutines being called, this check is a fail safe
+        if (isFiring == false)
+        {
+            // set isFiring to true
+            isFiring = true;
+
+            // while the fire button is pressed, fire a bullet ever number of seconds equal to Fire Speed
+            if (GameManager.Instance.GameOptions.IsFireOnAim)
+            {
+                while ((GameManager.Instance.InputManager.FireInput.IsPressed() || GameManager.Instance.InputManager.LookInput.IsInProgress()) && Settings.Mode == GunSettings.BulletMode.Burst)
+                {
+                    for (int i = 0; i < Settings.BurstBulletCount; i++)
+                    {
+                        Fire();
+                        yield return new WaitForSeconds((Settings.FireSpeed - (Settings.FireSpeed * (GameManager.Instance.PowerManager.ReloadSpeedDown * GameManager.Instance.PowerManager.ReloadPowerCount))) / Settings.BurstBulletCount);
+
+                    }
+                    yield return new WaitForSeconds(Settings.FireSpeed - (Settings.FireSpeed * (GameManager.Instance.PowerManager.ReloadSpeedDown * GameManager.Instance.PowerManager.ReloadPowerCount)));
+                    yield return new WaitForSeconds(Settings.FireSpeed * .05f);
+                }
+            }
+            else
+            {
+                while (GameManager.Instance.InputManager.FireInput.IsPressed() && Settings.Mode == GunSettings.BulletMode.Burst)
+                {
+                    for (int i = 0; i < Settings.BurstBulletCount; i++)
+                    {
+                        Fire();
+                        yield return new WaitForSeconds((Settings.FireSpeed - (Settings.FireSpeed * (GameManager.Instance.PowerManager.ReloadSpeedDown * GameManager.Instance.PowerManager.ReloadPowerCount)))/Settings.BurstBulletCount);
+
+                    }
+                    yield return new WaitForSeconds(Settings.FireSpeed - (Settings.FireSpeed * (GameManager.Instance.PowerManager.ReloadSpeedDown * GameManager.Instance.PowerManager.ReloadPowerCount)));
+                    yield return new WaitForSeconds(Settings.FireSpeed * .05f);
+                }
+            }
+
+
+
+            // once the button is released, set is firing to false
+            isFiring = false;
+            yield return null;
+        }
+    }
+    
 
     // Spawns a bullet facing the same direction as the gun, apply any additonal damage this gun gives its bullets, and play the fire sound
     public void Fire()

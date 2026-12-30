@@ -1,4 +1,5 @@
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class Bullet : MonoBehaviour
@@ -8,6 +9,8 @@ public class Bullet : MonoBehaviour
     public float DestroyTime = 5f;
     public int ExtraDamage = 0;
     protected GunBehavior Gun;
+
+    [SerializeField] protected GameObject bulletHitAnim;
 
     // Bullet class does awake, derived classes use Start for intiation 
     private void Awake()

@@ -6,6 +6,7 @@ public class ViburnumBehavior : Enemy
     [SerializeField] ParticleSystem WarningFog;
     [SerializeField] GameObject WarningArea;
 
+    FlyingEnemy flyingComponent;
     private Transform head;
     private Animator animator;
     public GameObject PetalBulletPrefab;
@@ -19,13 +20,15 @@ public class ViburnumBehavior : Enemy
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        transform.parent = null;
+        flyingComponent = GetComponent<FlyingEnemy>();
+        flyingComponent.enabled = false;
+
         head = transform.Find("Head");
         startingHP = Health;
         animator = head.GetComponent<Animator>();
         headRotation = head.GetComponent<RotateToTarget>();
         headRotation.Target = GameManager.Instance.Player.transform;
-        StartCoroutine(AttackRoutine());
+        StartCoroutine(StartingRoutine());
     }
 
     // Update is called once per frame
@@ -36,6 +39,26 @@ public class ViburnumBehavior : Enemy
             isEnranged = true;
             animator.SetBool("IsAngry", true);
         }
+    }
+
+    IEnumerator StartingRoutine()
+    {
+
+        WarningFog.Play();
+        WarningArea.SetActive(true);
+        yield return new WaitForSeconds(3f);
+        WarningArea.SetActive(false);
+        transform.parent = null;
+        flyingComponent.enabled = true;
+        yield return new WaitForSeconds(2f);
+        WarningFog.Stop();
+
+        yield return null;
+
+        
+
+        StartCoroutine(AttackRoutine());
+
     }
 
     IEnumerator AttackRoutine()

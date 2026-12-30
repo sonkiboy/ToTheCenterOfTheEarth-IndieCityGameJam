@@ -6,6 +6,7 @@ public class GunInfoDisplay : MonoBehaviour
     [SerializeField] GameObject pistolText;
     [SerializeField] GameObject sniperText;
     [SerializeField] GameObject laserText;
+    [SerializeField] GameObject rifleText;
     [SerializeField] SpriteRenderer CurrentGunSprite;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -37,6 +38,7 @@ public class GunInfoDisplay : MonoBehaviour
                 laserText.SetActive(false);
                 sniperText.SetActive(false);
                 pistolText.SetActive(true);
+                rifleText.SetActive(false);
 
                 break;
             case "Sniper":
@@ -44,6 +46,8 @@ public class GunInfoDisplay : MonoBehaviour
                 laserText.SetActive(false);
                 sniperText.SetActive(true);
                 pistolText.SetActive(false);
+                rifleText.SetActive(false);
+
 
                 break;
             case "Beam":
@@ -51,6 +55,17 @@ public class GunInfoDisplay : MonoBehaviour
                 laserText.SetActive(true);
                 sniperText.SetActive(false);
                 pistolText.SetActive(false);
+                rifleText.SetActive(false);
+
+
+                break;
+            case "AR":
+
+                laserText.SetActive(false);
+                sniperText.SetActive(false);
+                pistolText.SetActive(false);
+                rifleText.SetActive(true);
+
 
                 break;
         }

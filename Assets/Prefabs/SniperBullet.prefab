@@ -49,6 +49,7 @@ MonoBehaviour:
   Damage: 15
   DestroyTime: 5
   ExtraDamage: 0
+  bulletHitAnim: {fileID: 8479172258024985598, guid: 389a63691dc4c994e96e931bed414f59, type: 3}
   HitMask:
     serializedVersion: 2
     m_Bits: 2240
@@ -97,8 +98,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -879296729
+  m_SortingLayer: 4
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 110444655492137108, guid: a7d815e485a290048a1fb556f2bed0f1, type: 3}

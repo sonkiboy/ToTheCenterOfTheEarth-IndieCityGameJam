@@ -17,7 +17,7 @@ MonoBehaviour:
   - {fileID: 4798846638758500855, guid: 1b305436b4a5e2e419508f2f7f41ad48, type: 3}
   - {fileID: 4798846638758500855, guid: e83ef899b5e9ca4449dde1dc45580b6f, type: 3}
   - {fileID: 4798846638758500855, guid: 458abdb814ad0374c8f933bdb1eb4038, type: 3}
-  NumOfPowerUps: 6
+  NumOfPowerUps: 8
   PowerupFeatures:
   - {fileID: 2163494120345482535, guid: f24d92beae7b899488d9c0bb734af467, type: 3}
   - {fileID: 4798846638758500855, guid: 92f78e70e73eefb4aac4954d2193e0e4, type: 3}
@@ -30,3 +30,4 @@ MonoBehaviour:
   NumOfHostileFeatures: 8
   HostileFeatures:
   - {fileID: 4798846638758500855, guid: 726fbbef7ef879344b1980efdc42e46a, type: 3}
+  - {fileID: 7872972630094744611, guid: d8103fea5db2bb644979ed0b451d345b, type: 3}

@@ -24,49 +24,48 @@ public class SniperBulletBehavior : Bullet
 
     void Fire()
     {
-        RaycastHit2D[] rayHits = Physics2D.RaycastAll(this.transform.position, this.transform.right, 25f, HitMask);
-        Collider2D[] hits = new Collider2D[rayHits.Length];
+        RaycastHit2D[] hits = Physics2D.RaycastAll(this.transform.position, this.transform.right, 25f, HitMask); ;
 
-        for (int i = 0; i < hits.Length; i++)
-        {
-            hits[i] = rayHits[i].collider;
-        }
+        
 
-        Collider2D[] renderedHits = new Collider2D[this.Gun.AdditionalPierceCount + this.Gun.Settings.PierceCount];
+        RaycastHit2D[] renderedHits = new RaycastHit2D[this.Gun.AdditionalPierceCount + this.Gun.Settings.PierceCount];
 
         for (int i = 0; i < renderedHits.Length; i++)
         {
             for (int k = 0; k < hits.Length; k++)
             {
-                // check to see if hits[k] is not already in rendered hits
-                bool check = false;
-
-                for (int j = 0; renderedHits.Length > j; j++)
+                if (hits[k].collider != null)
                 {
-                    if (renderedHits[j] == hits[k])
-                    {
-                        //Debug.Log($"Close collider {hits[k]} was already found in rendered array at position {j}");
-                        check = true;
-                        break;
-                    }
-                }
+                    // check to see if hits[k] is not already in rendered hits
+                    bool check = false;
 
-                if (check == false)
-                {
-                    if (renderedHits[i] == null)
+                    for (int j = 0; renderedHits.Length > j; j++)
                     {
-                        //Debug.Log($"No collider in position {i}, setting to {hits[k]}");
-                        renderedHits[i] = hits[k];
-                        continue;
-                    }
-                    else
-                    {
-                        if (Vector2.Distance(this.transform.position, hits[k].transform.position) < Vector2.Distance(this.transform.position, renderedHits[i].transform.position))
+                        if (renderedHits[j] == hits[k])
                         {
-                            //Debug.Log($"Closer collider {hits[k]} found for position {i}");
+                            //Debug.Log($"Close collider {hits[k]} was already found in rendered array at position {j}");
+                            check = true;
+                            break;
+                        }
+                    }
 
+                    if (check == false)
+                    {
+                        if (renderedHits[i].collider == null)
+                        {
+                            //Debug.Log($"No collider in position {i}, setting to {hits[k]}");
                             renderedHits[i] = hits[k];
+                            continue;
+                        }
+                        else
+                        {
+                            if (Vector2.Distance(this.transform.position, hits[k].transform.position) < Vector2.Distance(this.transform.position, renderedHits[i].transform.position))
+                            {
+                                //Debug.Log($"Closer collider {hits[k]} found for position {i}");
 
+                                renderedHits[i] = hits[k];
+
+                            }
                         }
                     }
                 }
@@ -75,27 +74,28 @@ public class SniperBulletBehavior : Bullet
 
         }
 
-        foreach (Collider2D hitCollider in renderedHits)
+        foreach (RaycastHit2D hitCollider in renderedHits)
         {
             //Debug.Log($"Firing sniper bullet at {this.transform.position} towards {this.transform.right}");
-            if (hitCollider != null)
+            if (hitCollider.collider != null)
             {
                 //Debug.Log($"Sniper bullet hit {hitCollider.name} {Vector2.Distance(this.transform.position, hitCollider.transform.position)} units away");
 
 
 
 
-                switch (hitCollider.gameObject.tag)
+                switch (hitCollider.collider.gameObject.tag)
                 {
                     case "Enemy":
 
-                        Enemy enemy = hitCollider.transform.GetComponent<Enemy>();
+                        Enemy enemy = hitCollider.collider.transform.GetComponent<Enemy>();
+                        if(enemy == null) enemy = hitCollider.collider.transform.parent.GetComponent<Enemy>();
                         if (enemy != null) enemy.Health -= GameManager.Instance.CurrentGun.DamageLevels[GameManager.Instance.PowerManager.DamagePowerCount];
 
                         break;
 
                     case "Tile":
-                        TileBehavior tile = hitCollider.transform.GetComponent<TileBehavior>();
+                        TileBehavior tile = hitCollider.collider.transform.GetComponent<TileBehavior>();
                         if (tile != null) tile.DamageTile(true, GameManager.Instance.CurrentGun.DamageLevels[GameManager.Instance.PowerManager.DamagePowerCount]);
 
 
@@ -106,16 +106,15 @@ public class SniperBulletBehavior : Bullet
 
         }
 
-        if (renderedHits[0] != null)
+        if (renderedHits[0].collider != null)
         {
             for (int i = renderedHits.Length - 1; i >= 0; i--)
             {
-                if (renderedHits[i] != null)
-                {
+                
                     //Debug.Log($"distance calculated as {Vector2.Distance(this.transform.position, renderedHits[i].transform.position)}");
-                    SpriteRend.size = new Vector2(Vector2.Distance(this.transform.position, renderedHits[i].transform.position), .0625f);
-                    break;
-                }
+                    SpriteRend.size = new Vector2(Vector2.Distance(this.transform.position, renderedHits[i].point), .0625f);
+                    Instantiate(bulletHitAnim, renderedHits[i].point,Quaternion.identity);
+                
             }
         }
         else
